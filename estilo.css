@@ -1,0 +1,292 @@
+@charset "utf-8";
+:root {
+    --gold: #C5B358;
+    --dark-bg: #1a1a1a;
+    width: auto;
+
+}
+
+
+body {
+    margin:10px;
+    font-family: Arial, sans-serif;
+    background-color:#000;
+    padding: 10px;
+    width: 1200px;
+    
+    
+}
+
+.header {
+    background:fixed, #000;
+    padding: 1rem 2rem; 
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 750px;
+}
+
+.img {
+    width: 600px;
+
+}
+.contenedor{
+    background: linear-gradient(to bottom, var(--dark-bg), #ECB54A);
+    padding: 1rem 2rem 3rem; 
+    display: flex;
+    align-items:center;
+    justify-content: space-between;
+    width: 1400px;
+
+}
+
+h1 {
+    font-size:65px;
+    color: var(--gold);
+    font-weight: bold;
+    margin: 10;
+    padding: 0;
+    font-weight: 300px;
+    white-space: nowrap;
+    
+}
+
+h2 {
+    color: antiquewhite;
+    margin-top: 5%;
+    text-align:left;
+    padding: 0%;
+  
+    
+    
+
+}
+
+.nav {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.8rem;
+    text-align: right;
+    margin-left: 80px;
+    padding-inline: 50px;
+}
+
+
+.main-content {
+    display: grid;
+    align-content: center;
+    width: 50%;
+    height: 400px;
+    background-color: #0c0c0c;
+    
+}
+
+
+.color-picker {
+    display:flex;
+    flex-direction:row;
+    gap: 1rem;
+    height: fit-content;
+    margin: 0;
+    padding: 0;
+    padding-top: 50px;
+    position:relative ;
+
+}
+
+
+.colorizer{
+ width:30%;
+ position: relative;
+ bottom: 50px;
+
+}
+
+
+.silla{
+ width: 50px;
+ position: relative;
+ float:right;
+ bottom: 350px;
+ size: 5px;
+ right: 850px;
+ 
+ 
+}
+.cocina{
+ width:45%;
+ float: right;
+ position: relative;
+ bottom: 360px;
+ right: 10px;
+ 
+}
+
+.button {
+    background-color: #f44336;
+    color: white;
+    padding: 0.8rem 2rem;
+    border: none;
+    border-radius: 25px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    width:250px;
+    position: relative;
+    bottom: 30px;
+}
+
+.color-samples {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.5rem;
+    padding: 1rem;
+    background-color: white;
+    border-radius: 10px;
+    margin-top: 2rem;
+    width: 60%;
+    bottom: 350px;
+    position: relative;
+}
+
+.color-sample {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    background-size: cover;
+}
+
+.innovation-banner {
+    background-color: black;
+    color: var(--gold);
+    padding: 1rem;
+    text-align: left;
+    font-size: 2.0rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+    position: relative;
+    bottom: 500px;
+    width: 30%;
+    float: right;
+    white-space: nowrap;
+    padding: 0%;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+
+}
+
+p{
+    color: white;
+}
+.globo {
+
+    width: 400%;
+    position: relative;
+    bottom: 100px;
+    padding: 0%;
+    right: 50px;
+}
+
+.caramelo {
+    position: relative;
+    width: 60px;
+    height: 60px;   
+    border-radius: 15%; 
+}
+
+.negro {
+    position: relative;
+    width: 60px;
+    height: 60px; 
+    border-radius: 15%;    
+}
+
+.tabaco {
+    position: relative;
+    width: 60px;
+    height: 60px; 
+    border-radius: 15%;    
+}
+
+.amarillo {
+    position: relative;
+    width: 60px;
+    height: 60px; 
+    border-radius: 15%;    
+}
+
+.artecto {
+    position: relative;
+    width: 60px;
+    height: 60px; 
+    border-radius: 15%;    
+}
+
+.verde {
+    position: relative;
+    width: 60px;
+    height: 60px; 
+    border-radius: 15%;    
+}
+
+.caoba {
+    position: relative;
+    width: 60px;
+    height: 60px; 
+    border-radius: 15%;    
+}
+
+.azul {
+    position: relative;
+    width: 60px;
+    height: 60px; 
+    border-radius: 15%;    
+}
+
+
+.wengue {
+    position: relative;
+    width: 60px;
+    height: 60px; 
+    border-radius: 15%;    
+}
+
+.rojo_inglés {
+    position: relative;
+    width: 60px;
+    height: 60px; 
+    border-radius: 15%;    
+}
+
+.rojo {
+    position: relative;
+    width: 60px;
+    height: 60px; 
+    border-radius: 15%;    
+}
+
+.miel {
+    position: relative;
+    width: 60px;
+    height: 60px; 
+    border-radius: 15%;    
+}
+
+.inglés {
+    position: relative;
+    width: 60px;
+    height: 60px; 
+    border-radius: 15%;    
+}
+
+.café {
+    position: relative;
+    width: 60px;
+    height: 60px; 
+    border-radius: 15%;    
+}

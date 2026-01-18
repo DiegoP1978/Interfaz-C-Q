@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interfaz C&Q</title>
+    <link href="estilo.css" rel="stylesheet" type="text/css">
+    <style>
+        .color-box {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            margin: 5px;
+            cursor: pointer;
+            border: 1px solid #ccc; /* Borde para mejorar la visibilidad */
+        }
+        #colorPalette {
+            background-color: rgba(255, 255, 255, 0.9); /* Fondo claro para la paleta */
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra para resaltar */
+        }
+        .color-picker {
+            background-color: rgba(0, 0, 0, 0.8); /* Fondo oscuro para el contenedor */
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .color-samples img {
+            cursor: pointer; /* Cambia el cursor al pasar sobre las imágenes */
+            border: 2px solid transparent; /* Borde transparente por defecto */
+            transition: border-color 0.3s ease; /* Transición suave para el borde */
+        }
+        .color-samples img.selected {
+            border-color: #ffcc00; /* Borde amarillo cuando la imagen está seleccionada */
+        }
+        .silla img {
+            transition: filter 0.3s ease; /* Transición suave para el filtro */
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <img src="img\Logo_CyQ.png" alt="">
+        <h1> Carbono & Químicos</h1>
+    </header>
+    <contenedor class="contenedor">
+        <nav class="nav">
+            <a href="#nosotros">Nosotros</a>
+            <a href="#productos">Productos</a>
+            <a href="#contactanos">Contáctanos</a>
+        </nav>
+    </contenedor>
+
+    <div class="main-content">
+        <h2>¡Prueba los colores ideales<br> con un clic!</h2>
+        <div class="color-picker">
+            <h3 style="color: white;">Selecciona un color:</h3>
+            <div id="colorPalette"></div>
+        </div>
+        <img src="img/logo_color1-removebg-preview.png" alt="" class="colorizer">
+        <button class="button">Visualiza el color</button>
+    </div>
+    <div class="silla">
+        <img id="sillaImg" src="img/silla.png" alt="Silla">
+    </div>
+    <div class="contenedor-cocina">
+        <img src="img/cocina.jpg" alt="" class="cocina">
+    </div>
+
+    <div class="color-samples">
+        <img src="img/Caramelo.png" alt="Caramelo" class="caramelo" data-color="Caramelo">
+        <img src="img/Negro.png" alt="Negro" class="negro" data-color="Negro">
+        <img src="img/Tabaco.png" alt="Tabaco" class="tabaco" data-color="Tabaco">
+        <img src="img/Amarillo.png" alt="Amarillo" class="amarillo" data-color="Amarillo">
+        <img src="img/Artecto.png" alt="Artecto" class="artecto" data-color="Artecto">
+        <img src="img/Verde.png" alt="Verde" class="verde" data-color="Verde">
+        <img src="img/Caoba.png" alt="Caoba" class="caoba" data-color="Caoba">
+        <img src="img/Azul.png" alt="Azul" class="azul" data-color="Azul">
+        <img src="img/Wengue.png" alt="Wengue" class="wengue" data-color="Wengue">
+        <img src="img/Rojo inglés.png" alt="Rojo inglés" class="rojo_inglés" data-color="Rojo Inglés">
+        <img src="img/Rojo.png" alt="Rojo" class="rojo" data-color="Rojo">
+        <img src="img/Miel.png" alt="Miel" class="miel" data-color="Miel">
+        <img src="img/Inglés.png" alt="Inglés" class="inglés" data-color="Inglés">
+        <img src="img/Café.png" alt="Café" class="café" data-color="Café">
+    </div>
+
+    <div class="innovation-banner">
+        <span>¡Innovamos</span><p>para tí!</p>
+        <div class="globe-icon">
+            <img src="img/Diseño ecología.png" alt="" class="globo">
+        </div>
+    </div>
+
+    <script>
+        let sillaImg = document.getElementById("sillaImg");
+
+        const colors = [
+            { name: "Amarillo", rgb: [192, 136, 43] },
+            { name: "Artecto", rgb: [176, 95, 68] },
+            { name: "Azul", rgb: [59, 69, 92] },
+            { name: "Café", rgb: [60, 35, 30] },
+            { name: "Caoba", rgb: [72, 39, 20] },
+            { name: "Caramelo", rgb: [200, 152, 104] },
+            { name: "Inglés", rgb: [172, 89, 73] },
+            { name: "Miel", rgb: [170, 107, 66] },
+            { name: "Negro", rgb: [53, 55, 67] },
+            { name: "Rojo Inglés", rgb: [167, 105, 84] },
+            { name: "Rojo", rgb: [155, 78, 84] },
+            { name: "Tabaco", rgb: [105, 63, 39] },
+            { name: "Verde", rgb: [46, 74, 51] },
+            { name: "Wengue", rgb: [141, 100, 70] }
+        ];
+
+        function applyColor(rgb) {
+            // Convertir el color RGB a un valor de filtro CSS
+            const filterValue = `sepia(100%) saturate(1000%) hue-rotate(${rgb[0]}deg) brightness(${rgb[1]}%) contrast(${rgb[2]}%)`;
+            sillaImg.style.filter = filterValue;
+        }
+
+        // Asociar cada imagen de la paleta con un color
+        const colorSamples = document.querySelectorAll(".color-samples img");
+        colorSamples.forEach(img => {
+            img.addEventListener("click", function() {
+                // Remover la clase 'selected' de todas las imágenes
+                colorSamples.forEach(img => img.classList.remove("selected"));
+                // Añadir la clase 'selected' a la imagen clickeada
+                img.classList.add("selected");
+
+                // Obtener el color asociado a la imagen
+                const colorName = img.getAttribute("data-color");
+                const color = colors.find(c => c.name === colorName);
+                if (color) {
+                    applyColor(color.rgb);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

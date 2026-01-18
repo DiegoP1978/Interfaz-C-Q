@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interfaz C&Q</title>
+    <link href="estilo.css" rel="stylesheet" type="text/css">
+    <style>
+        .color-box {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            margin: 5px;
+            cursor: pointer;
+            border: 1px solid #ccc; /* Borde para mejorar la visibilidad */
+        }
+        #colorPalette {
+            background-color: rgba(255, 255, 255, 0.9); /* Fondo claro para la paleta */
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra para resaltar */
+        }
+        .color-picker {
+            background-color: rgba(0, 0, 0, 0.8); /* Fondo oscuro para el contenedor */
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .color-samples img {
+            cursor: pointer; /* Cambia el cursor al pasar sobre las imágenes */
+            border: 2px solid transparent; /* Borde transparente por defecto */
+            transition: border-color 0.3s ease; /* Transición suave para el borde */
+        }
+        .color-samples img.selected {
+            border-color: #ffcc00; /* Borde amarillo cuando la imagen está seleccionada */
+        }
+        .silla img {
+            max-width: 100%; /* Asegura que la imagen de la silla no se desborde */
+            width: 500px; /* Ajusta el tamaño de la silla */
+            height: auto; /* Mantiene la proporción de la imagen */
+        }
+    </style>
+    <script async src="https://docs.opencv.org/4.5.5/opencv.js" onload="onOpenCvReady();"></script>
+</head>
+<body>
+    <header class="header">
+        <img src="img\Logo_CyQ.png" alt="">
+        <h1> Carbono & Químicos</h1>
+    </header>
+    <contenedor class="contenedor">
+        <nav class="nav">
+            <a href="#nosotros">Nosotros</a>
+            <a href="#productos">Productos</a>
+            <a href="#contactanos">Contáctanos</a>
+        </nav>
+    </contenedor>
+
+    <div class="main-content">
+        <h2>¡Prueba los colores ideales<br> con un clic!</h2>
+        <div class="color-picker">
+            <h3 style="color: white;">Selecciona un color:</h3>
+            <div id="colorPalette"></div>
+        </div>
+        <img src="img/logo_color1-removebg-preview.png" alt="" class="colorizer">
+        <button class="button">Visualiza el color</button>
+    </div>
+    <div class="silla">
+        <!-- Imagen de la silla en base64 -->
+        <img id="sillaImg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA..." alt="Silla">
+    </div>
+    <div class="contenedor-cocina">
+        <img src="img/cocina.jpg" alt="" class="cocina">
+    </div>
+
+    <div class="color-samples">
+        <img src="img/Caramelo.png" alt="Caramelo" class="caramelo" data-color="Caramelo">
+        <img src="img/Negro.png" alt="Negro" class="negro" data-color="Negro">
+        <img src="img/Tabaco.png" alt="Tabaco" class="tabaco" data-color="Tabaco">
+        <img src="img/Amarillo.png" alt="Amarillo" class="amarillo" data-color="Amarillo">
+        <img src="img/Artecto.png" alt="Artecto" class="artecto" data-color="Artecto">
+        <img src="img/Verde.png" alt="Verde" class="verde" data-color="Verde">
+        <img src="img/Caoba.png" alt="Caoba" class="caoba" data-color="Caoba">
+        <img src="img/Azul.png" alt="Azul" class="azul" data-color="Azul">
+        <img src="img/Wengue.png" alt="Wengue" class="wengue" data-color="Wengue">
+        <img src="img/Rojo inglés.png" alt="Rojo inglés" class="rojo_inglés" data-color="Rojo Inglés">
+        <img src="img/Rojo.png" alt="Rojo" class="rojo" data-color="Rojo">
+        <img src="img/Miel.png" alt="Miel" class="miel" data-color="Miel">
+        <img src="img/Inglés.png" alt="Inglés" class="inglés" data-color="Inglés">
+        <img src="img/Café.png" alt="Café" class="café" data-color="Café">
+    </div>
+
+    <div class="innovation-banner">
+        <span>¡Innovamos</span><p>para tí!</p>
+        <div class="globe-icon">
+            <img src="img/Diseño ecología.png" alt="" class="globo">
+        </div>
+    </div>
+
+    <script>
+        let sillaImg = document.getElementById("sillaImg");
+        let opencvReady = false;
+
+        const colors = [
+            { name: "Amarillo", rgb: [192, 136, 43] },
+            { name: "Artecto", rgb: [176, 95, 68] },
+            { name: "Azul", rgb: [59, 69, 92] },
+            { name: "Café", rgb: [60, 35, 30] },
+            { name: "Caoba", rgb: [72, 39, 20] },
+            { name: "Caramelo", rgb: [200, 152, 104] },
+            { name: "Inglés", rgb: [172, 89, 73] },
+            { name: "Miel", rgb: [170, 107, 66] },
+            { name: "Negro", rgb: [53, 55, 67] },
+            { name: "Rojo Inglés", rgb: [167, 105, 84] },
+            { name: "Rojo", rgb: [155, 78, 84] },
+            { name: "Tabaco", rgb: [105, 63, 39] },
+            { name: "Verde", rgb: [46, 74, 51] },
+            { name: "Wengue", rgb: [141, 100, 70] }
+        ];
+
+        function onOpenCvReady() {
+            console.log("OpenCV.js está listo.");
+            opencvReady = true;
+        }
+
+        function applyColor(rgb) {
+            if (!opencvReady || !sillaImg.src) return;
+
+            // Crear una imagen de OpenCV desde la imagen de la silla
+            let img = new Image();
+            img.src = sillaImg.src;
+            img.onload = function () {
+                let canvas = document.createElement("canvas");
+                canvas.width = img.width;
+                canvas.height = img.height;
+                let ctx = canvas.getContext("2d");
+                ctx.drawImage(img, 0, 0);
+
+                let src = cv.imread(canvas); // Leer la imagen en OpenCV
+                let dst = new cv.Mat();
+
+                // Convertir la imagen a espacio de color HSV para la detección de madera
+                cv.cvtColor(src, dst, cv.COLOR_RGBA2RGB, 0);
+                cv.cvtColor(dst, dst, cv.COLOR_RGB2HSV);
+
+                // Definir un rango de color para la madera (ajusta estos valores según sea necesario)
+                let lowerBound = new cv.Mat(dst.rows, dst.cols, dst.type(), [0, 30, 30]); // Valores mínimos de H, S, V
+                let upperBound = new cv.Mat(dst.rows, dst.cols, dst.type(), [30, 255, 255]); // Valores máximos de H, S, V
+
+                // Crear una máscara para las áreas de madera
+                let mask = new cv.Mat();
+                cv.inRange(dst, lowerBound, upperBound, mask);
+
+                // Aplicar el cambio de color solo a las áreas de madera
+                for (let i = 0; i < src.rows; i++) {
+                    for (let j = 0; j < src.cols; j++) {
+                        if (mask.ucharPtr(i, j)[0] === 255) { // Si el píxel está en la máscara (madera)
+                            src.ucharPtr(i, j)[0] = rgb[0]; // Cambiar el canal R
+                            src.ucharPtr(i, j)[1] = rgb[1]; // Cambiar el canal G
+                            src.ucharPtr(i, j)[2] = rgb[2]; // Cambiar el canal B
+                        }
+                    }
+                }
+
+                // Convertir la imagen de vuelta a RGB
+                cv.cvtColor(src, src, cv.COLOR_HSV2RGB);
+
+                // Mostrar la imagen modificada en la silla
+                cv.imshow(sillaImg, src);
+
+                // Liberar memoria
+                src.delete();
+                dst.delete();
+                mask.delete();
+                lowerBound.delete();
+                upperBound.delete();
+            };
+        }
+
+        // Asociar cada imagen de la paleta con un color
+        const colorSamples = document.querySelectorAll(".color-samples img");
+        colorSamples.forEach(img => {
+            img.addEventListener("click", function() {
+                // Remover la clase 'selected' de todas las imágenes
+                colorSamples.forEach(img => img.classList.remove("selected"));
+                // Añadir la clase 'selected' a la imagen clickeada
+                img.classList.add("selected");
+
+                // Obtener el color asociado a la imagen
+                const colorName = img.getAttribute("data-color");
+                const color = colors.find(c => c.name === colorName);
+                if (color) {
+                    applyColor(color.rgb);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
